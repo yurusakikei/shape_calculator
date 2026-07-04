@@ -1,66 +1,78 @@
-def square (number1):
-  areasquare = number1**2
-  print(areasquare)
+import streamlit as st
 
-def rectangle (number1, number2):
-  arearectangle = number1*number2
-  print(arearectangle)
-  
-def triangle (number1, number2):
-  areatriangle = number1*number2/2
-  print(areatriangle)
-  
-def circle (number1):
-  areacircle = 3.14*(number1**2)
-  print(areacircle)
-  
-def kite (number1, number2):
-  areakite = number1*number2/2
-  print(areakite)
+# Fungsi menghitung luas
+def square(number1):
+    return number1 ** 2
 
-def trapezium (number1, number2, number3):
-  areatrapezium =  (number1+number2)*number3/2
-  print(areatrapezium)
+def rectangle(number1, number2):
+    return number1 * number2
 
-while True:
-  print('1.Square')
-  print('2.Rectangle')
-  print('3.Triangle')
-  print('4.Circle')
-  print('5.Kite')
-  print('6.Trapezium')
-  print('7.Exit')
-  shape = int(input("Choose a shape:"))
-  if shape == 1:
-    ss = int(input("Please enter square side: "))
-    square(ss)
-  elif shape == 2:
-    rs1 = int(input("Please enter rectangle width: "))
-    rs2 = int(input("Please enter rectangle length: "))
-    rectangle(rs1, rs2)
-  elif shape == 3:
-    ts1 = int(input("Please enter triangle base: "))
-    ts2 = int(input("Please enter triangle height: "))
-    triangle(ts1, ts2)
-  elif shape == 4:
-    cr = int(input("Please enter circle radius: "))
-    circle(cr)
-  elif shape == 5:
-    kd1 = int(input("Please enter the first diagonal: "))
-    kd2 = int(input("Please enter the second diagonal: "))
-    kite(kd1, kd2)
-  elif shape == 6:
-    tr1 = int(input("Please enter one of the trapezium side: "))
-    tr2 = int(input("Please enter the other trapezium side: "))
-    tr3 = int(input("Please enter trapezium height: "))
-    trapezium(tr1, tr2, tr3)
-  elif shape == 7:
-    print("Thank you for using our app!")
-    break
-  
-# trapezium(number1,number2,number3)
-# kite(number1, number2)
-# circle(number1)
-# triangle(number1, number2)
-# rectangle(number1, number2)
+def triangle(number1, number2):
+    return (number1 * number2) / 2
 
+def circle(number1):
+    return 3.14 * (number1 ** 2)
+
+def kite(number1, number2):
+    return (number1 * number2) / 2
+
+def trapezium(number1, number2, number3):
+    return ((number1 + number2) * number3) / 2
+
+
+# Judul aplikasi
+st.title("Shape Area Calculator")
+
+# Pilihan bangun datar
+shape = st.selectbox(
+    "Choose a shape:",
+    (
+        "Square",
+        "Rectangle",
+        "Triangle",
+        "Circle",
+        "Kite",
+        "Trapezium"
+    )
+)
+
+# Input dan perhitungan
+if shape == "Square":
+    side = st.number_input("Please enter square side:", min_value=0.0)
+    if st.button("Calculate"):
+        st.success(f"Area of Square = {square(side)}")
+
+elif shape == "Rectangle":
+    width = st.number_input("Please enter rectangle width:", min_value=0.0)
+    length = st.number_input("Please enter rectangle length:", min_value=0.0)
+
+    if st.button("Calculate"):
+        st.success(f"Area of Rectangle = {rectangle(width, length)}")
+
+elif shape == "Triangle":
+    base = st.number_input("Please enter triangle base:", min_value=0.0)
+    height = st.number_input("Please enter triangle height:", min_value=0.0)
+
+    if st.button("Calculate"):
+        st.success(f"Area of Triangle = {triangle(base, height)}")
+
+elif shape == "Circle":
+    radius = st.number_input("Please enter circle radius:", min_value=0.0)
+
+    if st.button("Calculate"):
+        st.success(f"Area of Circle = {circle(radius)}")
+
+elif shape == "Kite":
+    diagonal1 = st.number_input("Please enter the first diagonal:", min_value=0.0)
+    diagonal2 = st.number_input("Please enter the second diagonal:", min_value=0.0)
+
+    if st.button("Calculate"):
+        st.success(f"Area of Kite = {kite(diagonal1, diagonal2)}")
+
+elif shape == "Trapezium":
+    side1 = st.number_input("Please enter one of the trapezium sides:", min_value=0.0)
+    side2 = st.number_input("Please enter the other trapezium side:", min_value=0.0)
+    height = st.number_input("Please enter trapezium height:", min_value=0.0)
+
+    if st.button("Calculate"):
+        st.success(f"Area of Trapezium = {trapezium(side1, side2, height)}")
